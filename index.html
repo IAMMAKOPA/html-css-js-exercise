@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makopa's Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      padding-top: 70px;
+    }
+
+    #myNavbar {
+      background-color: #ffccdd;
+    }
+
+    #myNavbar .nav-link,
+    #myNavbar .navbar-brand {
+      color: #333;
+    }
+
+    #myNavbar .nav-link:hover {
+      color: #000;
+    }
+
+    .portfolio-section {
+      padding: 40px 0;
+      transition: background-color 0.3s ease;
+    }
+
+    .portfolio-section.bg-image {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .project-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .project-title {
+      cursor: pointer;
+      color: #007bff;
+    }
+
+    .project-title:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top" id="myNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="#">Nadine Reyes Santillan</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="portfolio" class="portfolio-section bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5">My Projects</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card project-card">
+            <img src="images/prin.png" class="card-img-top" alt="Project 1">
+            <div class="card-body">
+              <h5 class="card-title project-title" onclick="changeBackground(1)">Blue Pen</h5>
+              <p class="card-text">The character form my game pitch for the course Principles of 2D Animation</p>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal1">More Details</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card project-card">
+            <img src="images/snip.png" class="card-img-top" alt="Project 2">
+            <div class="card-body">
+              <h5 class="card-title project-title" onclick="changeBackground(2)">SnipFit</h5>
+              <p class="card-text">Logo for the course UI Design</p>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal2">More Details</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card project-card">
+            <img src="images/oran.jpg" class="card-img-top" alt="Project 3">
+            <div class="card-body">
+              <h5 class="card-title project-title" onclick="changeBackground(3)">Ouran High School Host Club CG</h5>
+              <p class="card-text">Cosplay Group of Ouran High School Host Club</p>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal3">More Details</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center mb-4">Contact Me</h2>
+      <form onsubmit="handleSubmit(event)">
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="name" required />
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" required />
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea class="form-control" id="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="modal fade" id="modal1" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Blue Pen Assets</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <img src="images/Idle anime.gif" class="img-fluid rounded" alt="Drawing Closer Screenshot 1">
+            </div>
+            <div class="col-md-4">
+              <img src="images/Running ket GIF.gif" class="img-fluid rounded" alt="Drawing Closer Screenshot 2">
+            </div>
+            <div class="col-md-4">
+              <img src="images/walk ket.gif" class="img-fluid rounded" alt="Drawing Closer Screenshot 3">
+            </div>
+          </div>
+          <p>Blue Pen creates worlds using different art mediums just so she could reach the person who matters most to her. Her mother. She is the main character for the game pitch I made for the course Principles of 2D Animation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal2" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">SnipFit Logo Variations</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <img src="images/1.png" class="img-fluid rounded" alt="SnipFit Screenshot 1">
+            </div>
+            <div class="col-md-4">
+              <img src="images/2.png" class="img-fluid rounded" alt="SnipFit Screenshot 2">
+            </div>
+            <div class="col-md-4">
+              <img src="images/3.png" class="img-fluid rounded" alt="SnipFit Screenshot 3">
+            </div>
+          </div>
+          <p>SnipFit is a user-friendly application that empowers beginner to intermediate sewists to create custom sewing patterns with ease. By simply selecting a garment type and entering their measurements, users can generate personalized, ready-to-use patterns without the need for advanced drafting skills. SnipFit streamlines the pattern-making process, making it faster, more accessible, and less intimidating for those looking to bring their creative sewing projects to life.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal3" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">OHSHC CG Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <img src="images/me1.jpg" class="img-fluid rounded" alt="OHSHC Screenshot 1">
+            </div>
+            <div class="col-md-4">
+              <img src="images/me.jpg" class="img-fluid rounded" alt="OHSHC Screenshot 2">
+            </div>
+            <div class="col-md-4">
+              <img src="images/me3.png" class="img-fluid rounded" alt="OHSHC Screenshot 3">
+            </div>
+          </div>
+          <p>This cosplay shoot was organized by Imeji, featuring our group at The Pink Pâtisserie, located in Tambo, Lipa City. For this event, I cosplayed as Nekozawa, a supporting character from the anime Ouran High School Host Club.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert("Thank you for your message! *(੭*ˊᵕˋ)੭*");
+    }
+
+    function changeBackground(projectId) {
+      const portfolioSection = document.getElementById("portfolio");
+      portfolioSection.classList.add("bg-image");
+
+      let imageUrl = "";
+
+      switch (projectId) {
+        case 1:
+          imageUrl = "images/wow.jpg";
+          break;
+        case 2:
+          imageUrl = "images/bg.png";
+          break;
+        case 3:
+          imageUrl = "images/ti.png";
+          break;
+        default:
+          imageUrl = "";
+      }
+
+      portfolioSection.style.backgroundImage = imageUrl ? `url('${imageUrl}')` : "none";
+    }
+  </script>
+</body>
+</html>
